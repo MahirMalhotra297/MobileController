@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0d0d0d"
+    android:keepScreenOn="true"
+    android:padding="8dp">
+
+    <!-- TOP BAR -->
+    <RelativeLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_alignParentTop="true">
+
+        <Button
+            android:id="@+id/btnXboxTab"
+            android:layout_width="90dp"
+            android:layout_height="34dp"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="5dp"
+            android:text="XBOX"
+            android:textSize="10sp"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnWheelTab"
+            android:layout_width="90dp"
+            android:layout_height="34dp"
+            android:layout_toEndOf="@id/btnXboxTab"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="5dp"
+            android:text="WHEEL"
+            android:textSize="10sp"
+            android:textColor="#444444"
+            android:backgroundTint="#111111"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnConnectionToggle"
+            android:layout_width="70dp"
+            android:layout_height="34dp"
+            android:layout_toEndOf="@id/btnWheelTab"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="5dp"
+            android:text="USB"
+            android:textSize="9sp"
+            android:textColor="#444444"
+            android:backgroundTint="#111111"
+            android:stateListAnimator="@null" />
+
+        <TextView
+            android:id="@+id/tvBattery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/tvStatus"
+            android:layout_marginEnd="12dp"
+            android:text="🔋"
+            android:textColor="#444444"
+            android:textSize="10sp"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="14dp"
+            android:text="● DISCONNECTED"
+            android:textColor="#444444"
+            android:textSize="10sp"
+            android:fontFamily="monospace" />
+
+    </RelativeLayout>
+
+    <!-- ================================================ -->
+    <!--               XBOX LAYOUT                        -->
+    <!-- ================================================ -->
+    <RelativeLayout
+        android:id="@+id/xboxLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:visibility="visible">
+
+        <!-- LT BRAKE -->
+        <Button
+            android:id="@+id/btnLT"
+            android:layout_width="130dp"
+            android:layout_height="46dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="8dp"
+            android:text="LT  BRAKE"
+            android:textSize="11sp"
+            android:textColor="#e63946"
+            android:backgroundTint="#1a0000"
+            android:stateListAnimator="@null" />
+
+        <!-- RT GAS -->
+        <Button
+            android:id="@+id/btnRT"
+            android:layout_width="130dp"
+            android:layout_height="46dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="8dp"
+            android:text="RT  GAS"
+            android:textSize="11sp"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+        <!-- LB -->
+        <Button
+            android:id="@+id/btnLB"
+            android:layout_width="130dp"
+            android:layout_height="38dp"
+            android:layout_alignParentStart="true"
+            android:layout_below="@id/btnLT"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="6dp"
+            android:text="LB"
+            android:textSize="10sp"
+            android:textColor="#666666"
+            android:backgroundTint="#111111"
+            android:stateListAnimator="@null" />
+
+        <!-- RB -->
+        <Button
+            android:id="@+id/btnRB"
+            android:layout_width="130dp"
+            android:layout_height="38dp"
+            android:layout_alignParentEnd="true"
+            android:layout_below="@id/btnRT"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="6dp"
+            android:text="RB"
+            android:textSize="10sp"
+            android:textColor="#666666"
+            android:backgroundTint="#111111"
+            android:stateListAnimator="@null" />
+
+        <!-- MENU center top -->
+        <Button
+            android:id="@+id/btnMenu"
+            android:layout_width="90dp"
+            android:layout_height="34dp"
+            android:layout_centerHorizontal="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="8dp"
+            android:text="MENU"
+            android:textSize="9sp"
+            android:textColor="#444444"
+            android:backgroundTint="#111111"
+            android:stateListAnimator="@null" />
+
+        <!-- LEFT JOYSTICK -->
+        <com.mahir.mobilecontroller.JoystickView
+            android:id="@+id/leftJoystick"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="40dp" />
+
+        <!-- RIGHT JOYSTICK larger, center area -->
+        <com.mahir.mobilecontroller.JoystickView
+            android:id="@+id/rightJoystick"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_centerInParent="true"
+            android:layout_marginStart="80dp" />
+
+        <!-- DPAD -->
+        <Button
+            android:id="@+id/btnDpadUp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="220dp"
+            android:layout_marginBottom="100dp"
+            android:text="▲"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnDpadDown"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="220dp"
+            android:layout_marginBottom="46dp"
+            android:text="▼"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnDpadLeft"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="166dp"
+            android:layout_marginBottom="73dp"
+            android:text="◀"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnDpadRight"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="274dp"
+            android:layout_marginBottom="73dp"
+            android:text="▶"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+        <!-- ABXY -->
+        <Button
+            android:id="@+id/btnY"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="120dp"
+            android:layout_marginBottom="130dp"
+            android:text="Y"
+            android:textColor="#f7b731"
+            android:backgroundTint="#1a1200"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnX"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="184dp"
+            android:layout_marginBottom="88dp"
+            android:text="X"
+            android:textColor="#4361ee"
+            android:backgroundTint="#00061a"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnB"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="56dp"
+            android:layout_marginBottom="88dp"
+            android:text="B"
+            android:textColor="#e63946"
+            android:backgroundTint="#1a0000"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/btnA"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="120dp"
+            android:layout_marginBottom="36dp"
+            android:text="A"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+    </RelativeLayout>
+
+    <!-- ================================================ -->
+    <!--               WHEEL LAYOUT                       -->
+    <!-- ================================================ -->
+    <RelativeLayout
+        android:id="@+id/wheelLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:visibility="gone">
+
+        <!-- TILT display top center -->
+        <TextView
+            android:id="@+id/tvSteering"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="10dp"
+            android:text="TILT  ←  0°  →"
+            android:textColor="#39ff14"
+            android:textSize="16sp"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:id="@+id/tvThrottle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/tvSteering"
+            android:layout_marginTop="4dp"
+            android:text="THROTTLE: 0%"
+            android:textColor="#39ff14"
+            android:textSize="12sp"
+            android:fontFamily="monospace" />
+
+        <!-- CALIBRATE -->
+        <Button
+            android:id="@+id/btnCalibrate"
+            android:layout_width="110dp"
+            android:layout_height="32dp"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/tvThrottle"
+            android:layout_marginTop="6dp"
+            android:text="CALIBRATE"
+            android:textSize="9sp"
+            android:textColor="#39ff14"
+            android:backgroundTint="#001a04"
+            android:stateListAnimator="@null" />
+
+        <!-- BRAKE label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="110dp"
+            android:layout_marginBottom="140dp"
+            android:text="BRAKE"
+            android:textColor="#e63946"
+            android:textSize="12sp"
+            android:fontFamily="monospace" />
+
+        <!-- BRAKE SLIDER vertical left -->
+        <SeekBar
+            android:id="@+id/sliderBrake"
+            android:layout_width="240dp"
+            android:layout_height="45dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="-34dp"
+            android:rotation="270"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="#e63946"
+            android:thumbTint="#e63946" />
+
+        <!-- GAS label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="110dp"
+            android:layout_marginBottom="140dp"
+            android:text="GAS"
+            android:textColor="#39ff14"
+            android:textSize="12sp"
+            android:fontFamily="monospace" />
+
+        <!-- GAS SLIDER vertical right -->
+        <SeekBar
+            android:id="@+id/sliderGas"
+            android:layout_width="240dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="-34dp"
+            android:rotation="270"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="#39ff14"
+            android:thumbTint="#39ff14" />
+
+        <!-- HANDBRAKE bottom left -->
+        <Button
+            android:id="@+id/btnHandbrake"
+            android:layout_width="110dp"
+            android:layout_height="60dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="110dp"
+            android:layout_marginBottom="30dp"
+            android:text="HAND BRAKE"
+            android:textSize="11sp"
+            android:textColor="#f7b731"
+            android:backgroundTint="#1a1200"
+            android:stateListAnimator="@null" />
+
+        <!-- RIGHT JOYSTICK center for camera -->
+        <com.mahir.mobilecontroller.JoystickView
+            android:id="@+id/rightJoystickWheel"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_centerInParent="true" />
+
+        <!-- GEAR UP right middle top -->
+        <Button
+            android:id="@+id/btnGearUp"
+            android:layout_width="110dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="110dp"
+            android:layout_marginBottom="100dp"
+            android:text="GEAR ▲"
+            android:textSize="12sp"
+            android:textColor="#4361ee"
+            android:backgroundTint="#00061a"
+            android:stateListAnimator="@null" />
+
+        <!-- GEAR DOWN right bottom -->
+        <Button
+            android:id="@+id/btnGearDown"
+            android:layout_width="110dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="110dp"
+            android:layout_marginBottom="30dp"
+            android:text="GEAR ▼"
+            android:textSize="12sp"
+            android:textColor="#4361ee"
+            android:backgroundTint="#00061a"
+            android:stateListAnimator="@null" />
+
+        <!-- invisible stubs -->
+        <Button android:id="@+id/btnBrake" android:layout_width="1dp" android:layout_height="1dp" android:visibility="invisible" />
+        <Button android:id="@+id/btnGas" android:layout_width="1dp" android:layout_height="1dp" android:visibility="invisible" />
+
+    </RelativeLayout>
+
+</RelativeLayout>
