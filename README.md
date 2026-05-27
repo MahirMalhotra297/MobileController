@@ -349,8 +349,6 @@ It helps others discover the project and motivates me to keep improving it.
 First Year IT Student — NIT Kurukshetra
 GitHub: [github.com/MahirMalhotra297](https://github.com/MahirMalhotra297)
 
-*MIT License — free to use, modify, and distribute.*
-
 ---
 
 ## 📄 License
